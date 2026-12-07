@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 申请上架纯 Rust macOS 应用
+    url: https://github.com/MistRipple/misthub-registry/issues/new/choose
+    about: 前往公开注册表提交新的纯 Rust 应用或维护者下架申请
+  - name: MistRipple 官网
+    url: https://qulangya.com
+    about: 查看 MistRipple 纯 Rust macOS 工具家族介绍

@@ -1,0 +1,11 @@
+name: 功能建议
+description: 为 MistHub 商店体验或开发者工作流提出新想法
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望增加什么能力？
+      placeholder: 请描述使用场景与期望效果
+    validations:
+      required: true
