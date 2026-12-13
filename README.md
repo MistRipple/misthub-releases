@@ -2,56 +2,33 @@
 
 **简体中文** | [English](#english)
 
-**MistHub** 是一款 100% 纯 Rust + AppKit 原生构建的轻量级 macOS 应用商店（体积约 `1.6 MB`，零 Electron、零 WebView、零后台常驻），专门收录纯 Rust 打造的原生 macOS 工具，并提供安全校验安装、一键热更新、启动隔离诊断与开放的开发者上架生态。
+**MistHub** 是一款 100% 纯 Rust + AppKit 原生构建的轻量级 macOS 应用商店（零 Electron、零 WebView、零后台常驻），专门收录纯 Rust 打造的原生 macOS 工具，并提供安全校验安装、一键热更新、启动隔离诊断与开放的开发者上架生态。
 
 ## 核心特点
 
 - **纯原生 macOS 体验**：基于 `objc2` + AppKit 打造，支持亮/暗色自适应、窗口自由缩放（最小 `840×580`）、`⌘F` 即时搜索，关窗即完全退出。
 - **全流程安全校验**：支持 `.zip` / `.dmg` 自动下载安装与 APFS 原子替换热更新，强制校验 **Ed25519 签名 + SHA-256 + Bundle ID + 代码签名**。
-- **内置启动诊断与隔离修复**：一键扫描 `/Applications` 中应用的 `com.apple.quarantine` 标记与签名状态，轻松解决「无法打开」或「已损坏」提示。
+- **启动诊断**　查看应用的签名状态和隔离标记，辅助排查首次启动问题。
 - **零内置黑盒 + 审核脚本机制**：任何应用专属维护动作均托管在公开注册表 [MistRipple/misthub-registry](https://github.com/MistRipple/misthub-registry) 中，经人工审核并锁定 SHA-256，运行前强制展示风险提示与完整源码。
 - **开发者中心**：普通用户下载、更新、卸载无需登录；Rust 开发者可通过只读 GitHub 登录一键导入仓库、点选本机 `.app` 自动读取精准 `Bundle ID` 并申请上架。
 
-## 安装方式
+## 安装与升级
 
-### 方式一：Homebrew 7+（推荐）
+**macOS 13 及以上 · Apple Silicon 和 Intel**
+
+[下载 MistHub 0.2.12 通用安装包](https://github.com/MistRipple/misthub-releases/releases/download/v0.2.12/MistHub-v0.2.12-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/misthub-releases/releases/tag/v0.2.12) · [查看最新版](https://github.com/MistRipple/misthub-releases/releases/latest)
+
+两种芯片共用一个 Universal 2 安装包，macOS 会自动选择原生版本。打开 DMG，将 `MistHub.app` 拖入「应用程序」。从旧版 arm64 安装包首次升级时，请先退出应用，再使用新版 DMG 或 Homebrew。此版本已使用 Developer ID 签名并通过 Apple 公证。
+
+**使用 Homebrew 安装**
 
 ```bash
-# 1. 添加 Tap（仅首次需要）
 brew tap MistRipple/tap
-
-# 2. 按最小权限单独信任 MistHub
 brew trust --cask mistripple/tap/misthub
-
-# 3. 安装 MistHub
-brew install --cask MistRipple/tap/misthub
-
-# 4. 清除隔离标记（当前为免费本地签名，暂未接入 Apple 公证）
-xattr -dr com.apple.quarantine /Applications/MistHub.app
+brew install --cask mistripple/tap/misthub
 ```
 
-升级与卸载：
-
-```bash
-# 升级
-brew upgrade --cask misthub && xattr -dr com.apple.quarantine /Applications/MistHub.app
-
-# 卸载
-brew uninstall --cask misthub
-```
-
-### 方式二：手动下载 DMG
-
-前往 [Releases 页面](https://github.com/MistRipple/misthub-releases/releases/latest) 下载 `MistHub-v*-arm64.dmg`，将 `MistHub.app` 拖入「应用程序」文件夹，并在终端执行：
-
-```bash
-xattr -dr com.apple.quarantine /Applications/MistHub.app
-```
-
-## 系统要求
-
-- macOS 13.0 (Ventura) 及以上
-- Apple Silicon (`arm64`)
+升级用 `brew upgrade --cask mistripple/tap/misthub`，卸载用 `brew uninstall --cask mistripple/tap/misthub`。
 
 ## 问题反馈与新应用上架
 
@@ -64,24 +41,21 @@ xattr -dr com.apple.quarantine /Applications/MistHub.app
 
 ## English
 
-**MistHub** is an ultra-lightweight (~1.6 MB), zero-residency native macOS App Store built in 100% pure Rust + AppKit (zero Electron, zero WebView), exclusively curating pure-Rust native macOS utilities.
+**MistHub** is an lightweight, zero-residency native macOS App Store built in 100% pure Rust + AppKit (zero Electron, zero WebView), exclusively curating pure-Rust native macOS utilities.
 
-### Install via Homebrew 7+
+### Installation
+
+[Download MistHub 0.2.12 for macOS](https://github.com/MistRipple/misthub-releases/releases/download/v0.2.12/MistHub-v0.2.12-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/misthub-releases/releases/tag/v0.2.12) · [Latest release](https://github.com/MistRipple/misthub-releases/releases/latest)
+
+The Universal 2 DMG runs natively on Apple Silicon and Intel Macs with macOS 13 or later. Open the disk image and drag `MistHub.app` to Applications. To upgrade from the arm64-only version, quit the app and use the new DMG or Homebrew. This release is signed with Developer ID and notarized by Apple.
 
 ```bash
 brew tap MistRipple/tap
 brew trust --cask mistripple/tap/misthub
-brew install --cask MistRipple/tap/misthub
-xattr -dr com.apple.quarantine /Applications/MistHub.app
+brew install --cask mistripple/tap/misthub
 ```
 
-### Manual DMG Download
-
-Download the latest `MistHub-v*-arm64.dmg` from [GitHub Releases](https://github.com/MistRipple/misthub-releases/releases/latest), drag `MistHub.app` into `/Applications`, and run:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/MistHub.app
-```
+To upgrade, run `brew upgrade --cask mistripple/tap/misthub`. To uninstall, run `brew uninstall --cask mistripple/tap/misthub`.
 
 ### Links
 
