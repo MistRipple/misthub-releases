@@ -16,7 +16,7 @@
 
 **macOS 13 及以上 · Apple Silicon 和 Intel**
 
-[下载 MistHub 0.2.13 通用安装包](https://github.com/MistRipple/misthub-releases/releases/download/v0.2.13/MistHub-v0.2.13-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/misthub-releases/releases/tag/v0.2.13) · [查看最新版](https://github.com/MistRipple/misthub-releases/releases/latest)
+[下载 MistHub 0.2.14 通用安装包](https://github.com/MistRipple/misthub-releases/releases/download/v0.2.14/MistHub-v0.2.14-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/misthub-releases/releases/tag/v0.2.14) · [查看最新版](https://github.com/MistRipple/misthub-releases/releases/latest)
 
 两种芯片共用一个 Universal 2 安装包，macOS 会自动选择原生版本。打开 DMG，将 `MistHub.app` 拖入「应用程序」。从旧版 arm64 安装包首次升级时，请先退出应用，再使用新版 DMG 或 Homebrew。此版本已使用 Developer ID 签名并通过 Apple 公证。
 
@@ -45,7 +45,7 @@ brew install --cask mistripple/tap/misthub
 
 ### Installation
 
-[Download MistHub 0.2.13 for macOS](https://github.com/MistRipple/misthub-releases/releases/download/v0.2.13/MistHub-v0.2.13-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/misthub-releases/releases/tag/v0.2.13) · [Latest release](https://github.com/MistRipple/misthub-releases/releases/latest)
+[Download MistHub 0.2.14 for macOS](https://github.com/MistRipple/misthub-releases/releases/download/v0.2.14/MistHub-v0.2.14-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/misthub-releases/releases/tag/v0.2.14) · [Latest release](https://github.com/MistRipple/misthub-releases/releases/latest)
 
 The Universal 2 DMG runs natively on Apple Silicon and Intel Macs with macOS 13 or later. Open the disk image and drag `MistHub.app` to Applications. To upgrade from the arm64-only version, quit the app and use the new DMG or Homebrew. This release is signed with Developer ID and notarized by Apple.
 
